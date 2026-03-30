@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  #PostgreSQL
+  db:
+    image: postgres:15
+    container_name: db_postgre
+    environment:
+      POSTGRES_USER: user_admin
+      POSTGRES_PASSWORD: senha_forte
+      POSTGRES_DB: db_produtos
+    ports:
+      - "5432:5432"
+
+  #API
+  api:
+    build: .
+    container_name: api_fastapi
+    ports:
+      - "8000:8000"
+    #API espera o banco subir (para não dar erro de conexão)
+    depends_on:
+      - db
+    environment:
+      #URL de conexão usando os dados acima
+      DATABASE_URL: postgresql://user_admin:senha_forte@db:5432/db_produtos
